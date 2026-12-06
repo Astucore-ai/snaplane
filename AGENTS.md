@@ -17,7 +17,7 @@ Native AppKit menu-bar app. Hold Shift, drag a window, drop it in a lane.
 ## Rules
 
 1. Do not commit `signing/`, `*.p12`, `*.cer`, `*.keychain-db`, or logs.
-2. Do not merge PRs. Leave them for a human.
+2. For owner-assigned work, finish top to bottom — code, checks, PR via `gh` CLI, CI, and merge once green — without pausing for permission menus or partial "Next Up" waves. Leave external third-party contributor PRs for owner review.
 3. Do not force-push `main` unless GitHub is missing the app. Prefer `--force-with-lease`.
 4. Public clone + `./scripts/build.sh` must work on Apple silicon macOS 13+.
 5. Accessibility is bound to the code signature. A new identity breaks permissions until toggled off/on.
@@ -30,7 +30,7 @@ Native AppKit menu-bar app. Hold Shift, drag a window, drop it in a lane.
 When Grok Bot is asked to maintain this repo:
 
 - **New issue:** label `bug` / `enhancement` / `question`. Reply once. Close obvious duplicates and spam.
-- **New or updated PR:** wait for CI or compile. Review for signing-key leaks, hardcoded `/Users/mac` paths, and snap/editor regressions. Comment; do not merge.
+- **New or updated PR:** wait for CI or compile. Review for signing-key leaks, hardcoded `/Users/mac` paths, and snap/editor regressions. For external contributor PRs: comment; do not merge. For owner-requested work, merge via `gh` CLI once CI passes.
 - **CI red:** fix compile errors on a branch and push. Do not rewrite `main` history.
 - Notify the owner only for security reports, permission-model changes, or notarized releases.
 
